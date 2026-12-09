@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Air, Different Rulers — why India looks purple "from the UK"</title>
+<meta name="description" content="A short research paper: India's own official air-quality readings, re-graded on the US and UK scales. The same numbers that India calls 'Moderate' are the UK's worst level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#fbfaf7; --ink:#16181d; --soft:#5d6270; --rule:#dcd8cf; --accent:#8f3f97; --link:#7a2e2e;
+          --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font: 18px/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
+  .col { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .wide { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--link); }
+  .meta-top { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); padding: 28px 0 18px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font: 600 clamp(32px, 5vw, 48px)/1.12 var(--serif); letter-spacing: -.01em; margin: 34px 0 14px; }
+  .sub { font: italic 400 21px/1.4 var(--serif); color: var(--soft); margin: 0 0 22px; }
+  .authors { font: 15px/1.5 var(--sans); margin-bottom: 4px; }
+  .affil { font: 13px/1.5 var(--sans); color: var(--soft); margin-bottom: 28px; }
+  .abstract { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0 20px; margin-bottom: 10px; font-size: 16.5px; }
+  .abstract b.lab { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+  .kw { font: 13px var(--sans); color: var(--soft); margin: 10px 0 34px; }
+  h2 { font: 600 24px/1.25 var(--serif); margin: 44px 0 10px; }
+  h2 .n { color: var(--soft); font-weight: 400; margin-right: 8px; }
+  h3 { font: 600 18px/1.3 var(--sans); margin: 26px 0 6px; }
+  p { margin: 0 0 16px; }
+  .eq { font: 15px/1.6 var(--mono); background: #f2efe8; padding: 12px 16px; margin: 0 0 16px; overflow-x: auto; }
+  figure { margin: 30px 0 34px; }
+  figcaption { font: 14px/1.55 var(--sans); color: var(--soft); margin-top: 10px; max-width: 760px; }
+  figcaption b { color: var(--ink); }
+  .callout { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 26px 0; }
+  .callout div { padding: 16px 16px 14px 0; }
+  .callout b { font: 600 36px/1 var(--serif); display: block; }
+  .callout span { font: 12.5px/1.45 var(--sans); color: var(--soft); display: block; margin-top: 6px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font: 13px var(--sans); }
+  .seg { display: inline-flex; border: 1px solid var(--ink); }
+  .seg button { all: unset; cursor: pointer; font: 500 12.5px/1 var(--sans); padding: 9px 13px; border-right: 1px solid var(--ink); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  svg text { font: 11px var(--sans); fill: var(--soft); }
+  .readout { font: 14px/1.5 var(--sans); min-height: 44px; margin-top: 8px; }
+  .readout b { font-weight: 600; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 3px; font: 600 12px/1.6 var(--sans); color: #111; margin: 0 2px; }
+  table { width: 100%; border-collapse: collapse; font: 13.5px/1.4 var(--sans); }
+  th { text-align: left; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding: 8px 6px; position: sticky; top: 0; background: var(--paper); cursor: pointer; }
+  td { border-bottom: 1px solid var(--rule); padding: 6px; }
+  td.num { font-family: var(--mono); font-size: 12.5px; text-align: right; }
+  .tablewrap { max-height: 460px; overflow: auto; border-bottom: 1px solid var(--ink); }
+  input[type=search] { font: 14px var(--sans); padding: 8px 10px; border: 1px solid var(--rule); background: #fff; width: 240px; }
+  .refs { font: 14px/1.6 var(--sans); padding-left: 20px; }
+  .refs li { margin-bottom: 8px; }
+  .box { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 20px 0; }
+  footer { font: 12px/1.6 var(--mono); color: var(--soft); border-top: 1px solid var(--rule); margin-top: 50px; padding: 20px 0 60px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 700px) { body { font-size: 17px; } .callout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="meta-top"><span>Working paper · December 2026</span><span>Data &amp; code: github.com/abhiramiramadas/same-air</span></div>
+  <h1>Same Air, Different Rulers</h1>
+  <p class="sub">Why India's air looks purple "from the UK": re-grading India's own official readings on three national scales</p>
+  <div class="authors">Abhirami Ramadas</div>
+  <div class="affil">Independent · Thiruvananthapuram, India</div>
+
+  <div class="abstract">
+    <b class="lab">Abstract</b>
+    A widely shared Instagram reel shows India almost entirely purple on an air-quality map labelled "from the UK", and suggests that Google Maps shows Indian users a softer picture. We test a simpler explanation: that the same pollution is being graded on a different scale. Using only the Indian government's own figures — the Central Pollution Control Board's national bulletin for 18 November 2025 — we recover the PM2.5 concentration behind each city's published index and grade it on India's National AQI, the US EPA AQI and the UK Daily Air Quality Index. Of <span data-k="n">127</span> cities where PM2.5 is the dominant pollutant, <span data-k="uk10">59%</span> fall in the UK's worst level (10, shown in purple), against <span data-k="vp">12%</span> in India's two worst categories. <span data-k="okuk10">37</span> cities rated Good, Satisfactory or Moderate in India are at the UK's worst level; Mumbai, "Moderate" at 158, is one of them. Every one of the cities exceeds the WHO's 24-hour guideline. A purple map of India does not require different data: India's own numbers, measured with a UK ruler, are purple. We do not test whether Google serves different data by country, and give a protocol for doing so.
+  </div>
+  <div class="kw">Keywords: air quality index · PM2.5 · risk communication · India · CPCB · DAQI · misinformation</div>
+
+  <h2><span class="n">1</span>The claim</h2>
+  <p>In December 2026 a reel by the account <i>mrearthguy</i> ("Google Maps isn't giving you the whole picture") passed 100,000 likes. It shows a map of India almost entirely purple under the heading "From the UK", with a legend "Purple = the worst" and city labels such as "Mumbai 9–10". The comments divide between viewers who take it as evidence that Indian air-quality data is being softened, and viewers who say they checked with a UK VPN and saw no difference.</p>
+  <p>One detail stands out. India's National Air Quality Index runs from 0 to 500. A score of "9–10" belongs to a different system: the UK's Daily Air Quality Index (DAQI), which runs from 1 to 10 and shows its top level, 10, in purple. That suggests a testable alternative: <b>the map may be showing the same pollution on a much stricter scale</b>.</p>
+
+  <h2><span class="n">2</span>Three rulers</h2>
+  <p>An air-quality index turns a pollutant concentration into a number, a word and a colour. Each country draws its own breakpoints, reflecting its standards and health guidance. For 24-hour PM2.5, the three scales compared here are:</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="controls"><span>Drag across the chart to pick a concentration:</span></div>
+    <svg id="rulers" viewBox="0 0 1000 250" width="100%" style="touch-action:none;cursor:ew-resize"></svg>
+    <div class="readout" id="rul-read"></div>
+    <figcaption><b>Figure 1.</b> The same PM2.5 concentration (24-hour mean, µg/m³) on three national scales. India: National AQI (CPCB 2014). US: EPA AQI with the May 2024 breakpoints. UK: Daily Air Quality Index. Dashed line: WHO 2021 24-hour guideline, 15 µg/m³. The UK's worst level begins at 71 µg/m³; at that concentration India's index reads "Moderate".</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+  <h2><span class="n">3</span>Data and method</h2>
+  <p><b>Data.</b> The CPCB publishes a daily national bulletin listing, for every monitored city, its AQI (24-hour average at 4 PM), its category and its "prominent pollutant" — the one that sets the index. We use the bulletin for <b>18 November 2025</b>: <span data-k="total">240</span> cities, a typical early-winter day. All figures are as published by the Government of India.</p>
+  <p><b>Recovering the concentration.</b> India's AQI is the highest of several pollutant sub-indices. For the <span data-k="n2">127</span> cities whose prominent pollutant includes PM2.5, the published AQI <i>is</i> the PM2.5 sub-index, which is a straight line within each band. It can therefore be inverted exactly:</p>
+  <div class="eq">C = C<sub>lo</sub> + (AQI − I<sub>lo</sub>) × (C<sub>hi</sub> − C<sub>lo</sub>) / (I<sub>hi</sub> − I<sub>lo</sub>)</div>
+  <p>where the band edges come from CPCB's table (e.g. AQI 101–200 ↔ 61–90 µg/m³). As a check, re-grading each recovered concentration on India's own scale reproduces the published category for all <span data-k="n3">127</span> cities. Cities led by other pollutants (PM10, ozone, CO, NO₂) are excluded rather than guessed.</p>
+  <p><b>Re-grading.</b> Each concentration is then graded on the US EPA AQI (2024 breakpoints) and the UK DAQI, and compared with the WHO 24-hour guideline. Nothing else is modelled: no new measurements, no satellite data, no adjustment.</p>
+
+  <h2><span class="n">4</span>Results</h2>
+  <div class="callout" id="callout"></div>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="controls">
+      <span>Grade the same 127 cities on:</span>
+      <div class="seg" id="scale">
+        <button data-s="india" aria-pressed="true">India's scale</button>
+        <button data-s="us">US scale</button>
+        <button data-s="uk">UK scale</button>
+      </div>
+    </div>
+    <svg id="swarm" viewBox="0 0 1000 330" width="100%"></svg>
+    <div class="readout" id="swarm-read">Hover a city.</div>
+    <figcaption><b>Figure 2.</b> Each dot is one city, placed by its PM2.5 concentration recovered from the official CPCB index (18 Nov 2025). The dots never move; only the ruler changes. Switch scales to see the same numbers recoloured.</figcaption>
+  </figure>
+  <figure>
+    <svg id="bars" viewBox="0 0 1000 200" width="100%"></svg>
+    <figcaption><b>Figure 3.</b> Share of the 127 cities in each category, by scale. Purple marks each scale's top or near-top level (UK: level 10; US: Very Unhealthy).</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+  <p>On India's scale, most of these cities read <b>Moderate</b> (<span data-k="mod">66</span> of 127), and only <span data-k="vpn">15</span> read Very Poor or Severe. On the US scale, the same numbers are mostly <b>Unhealthy</b>. On the UK scale, <span data-k="uk10n">75</span> are at level 10, the purple top of the scale. The gap is largest in the middle: a city at 71–90 µg/m³ is "Moderate" in India, "Unhealthy" in the US and "Very High, level 10" in the UK.</p>
+  <div class="box"><b>Mumbai</b> is the reel's example. Its published AQI on 18 November 2025 was <b>158, Moderate</b>, from 26 stations. That corresponds to about <b><span data-k="mumpm">77.7</span> µg/m³</b> of PM2.5: US AQI <span data-k="mumus">167</span> (Unhealthy), UK DAQI <b>level 10</b>, and <span data-k="mumwho">5.2</span>× the WHO guideline. The reel's label for Mumbai, "9–10", is what the UK scale gives for typical Mumbai winter readings.</div>
+  <p>No city in the sample is below the WHO 24-hour guideline. The question the reel raises is therefore not whether India's air is clean. By every scale it isn't. It is what the air is <i>called</i>.</p>
+
+  <h3>City table</h3>
+  <div class="controls"><input type="search" id="q" placeholder="Search a city…"></div>
+</div>
+<div class="col">
+  <div class="tablewrap"><table id="tbl"></table></div>
+</div>
+
+<div class="col">
+  <h2><span class="n">5</span>Discussion</h2>
+  <p><b>What this shows.</b> A map that paints India purple can be produced from India's own published numbers, with no difference in the underlying data, simply by applying the UK's thresholds. The reel's "9–10" labels point to exactly that scale. For the specific image in the reel, then, "different data" is not needed to explain what we see.</p>
+  <p><b>What it doesn't show.</b> It does not show that Google serves the same data in every country. Google's documentation says its air-quality product offers a universal index and more than 70 local ones, and that for India it was customised to follow the National AQI. A viewer abroad could therefore see a different <i>index</i> for the same place. Whether the underlying concentrations ever differ by viewer location is a separate empirical question, and we have not tested it (§7). Nor does it assess the accuracy of CPCB's monitoring, which is outside the scope of this paper.</p>
+  <p><b>Why scales differ.</b> India's categories are anchored to its national standard (60 µg/m³ for 24-hour PM2.5), a level reached in many cities on most winter days. The UK's are anchored to health advice for a country where annual urban PM2.5 is around 8 µg/m³. Neither ruler is "the truth"; each is a decision about when to warn people. But the choice matters: a resident told "Moderate" and one told "Very High — reduce physical exertion" are being told different things about the same air.</p>
+
+  <h2><span class="n">6</span>Limitations</h2>
+  <p>One day of data (18 Nov 2025), not the reel's date. Only cities whose prominent pollutant is PM2.5. The UK DAQI is defined on a 24-hour running mean and the US AQI on a 24-hour average for this comparison, while each country also has its own averaging conventions. India's "Severe" band has no published upper concentration; we assume 380 µg/m³, which affects one city. Each index combines several pollutants; we compare PM2.5 only.</p>
+
+  <h2><span class="n">7</span>Testing the original claim: a protocol</h2>
+  <p>To test whether Google shows different <i>data</i> by country, as opposed to a different scale:</p>
+  <p>1. At the same minute, query the same coordinates (e.g. Mumbai, Delhi, Chennai) from an Indian and a UK network. 2. Record not the colour but the <b>pollutant concentrations</b> (µg/m³) Google shows for each point, and which index it names. 3. Repeat across several hours and days. 4. If concentrations match and only the index differs, the difference is presentation. If concentrations differ, that would be evidence for the reel's claim, and worth reporting. Readers who run this are invited to open an issue with their results.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Central Pollution Control Board. <i>National Air Quality Index</i> (2014), and <i>AQI Bulletin, 18 November 2025</i>. cpcb.nic.in</li>
+    <li>US Environmental Protection Agency. <i>Final Updates to the Air Quality Index for Particulate Matter</i> (Feb 2024; effective 6 May 2024).</li>
+    <li>UK Government / Defra. <i>Pollutant concentrations for the Daily Air Quality Index (DAQI)</i>; <i>Using the Daily Air Quality Index</i>.</li>
+    <li>World Health Organization. <i>WHO Global Air Quality Guidelines</i> (2021): 24-hour PM2.5 guideline 15 µg/m³.</li>
+    <li>Google. <i>Air quality on Google</i> (Maps Help); <i>Air Quality API: AQ indexes and coverage</i>; <i>Air View+</i> announcement (Nov 2024).</li>
+    <li>mrearthguy. "Google Maps isn't giving you the whole picture." Instagram reel, Dec 2026.</li>
+  </ol>
+</div>
+
+<div class="col"><footer><span>Abhirami Ramadas · CC BY 4.0 (text), MIT (code)</span><span><a href="https://github.com/abhiramiramadas/same-air">data, code &amp; replication</a></span></footer></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let D;
+const PURPLE = "#8f3f97";
+
+function catOf(scale, c) {
+  if (scale === "india") { for (const [, , lo, hi, cat] of D.scales.india) if (c < hi + 1) return cat; return "Severe"; }
+  if (scale === "us") { const v = Math.round(c * 10) / 10; for (const [, , lo, hi, cat] of D.scales.us) if (v <= hi) return cat; return "Hazardous"; }
+  const v = Math.round(c); for (const [lvl, lo, hi, band] of D.scales.uk) if (v <= hi) return `${band} (${lvl})`; return "Very High (10)";
+}
+function colOf(scale, c) {
+  const k = catOf(scale, c).replace(/ \(\d+\)$/, "");
+  return D.colours[scale][k];
+}
+function pill(scale, c) { return `<span class="pill" style="background:${colOf(scale, c)}">${catOf(scale, c)}</span>`; }
+
+// ---- Figure 1: rulers
+const XMAX = 260;
+function rulers(c) {
+  const W = 1000, L = 120, R = 20, x = (v) => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  const rows = [["india", "India (NAQI)"], ["us", "US (EPA AQI)"], ["uk", "UK (DAQI)"]];
+  let o = "";
+  rows.forEach(([s, lab], i) => {
+    const y = 26 + i * 62;
+    o += `<text x="0" y="${y + 22}" style="font-size:13px;fill:#16181d;font-weight:500">${lab}</text>`;
+    for (let v = 0; v < XMAX; v += 0.5) o += `<rect x="${x(v)}" y="${y}" width="${x(v + 0.5) - x(v) + 0.4}" height="34" fill="${colOf(s, v)}"/>`;
+  });
+  for (const v of [0, 15, 30, 60, 71, 90, 120, 150, 200, 250]) o += `<text x="${x(v)}" y="222" text-anchor="middle">${v}</text>`;
+  o += `<text x="${W - R}" y="244" text-anchor="end">PM2.5, µg/m³ (24-hour)</text>`;
+  o += `<line x1="${x(15)}" x2="${x(15)}" y1="16" y2="210" stroke="#16181d" stroke-dasharray="4 3"/><text x="${x(15) + 4}" y="12" style="fill:#16181d">WHO 15</text>`;
+  o += `<line id="cur" x1="${x(c)}" x2="${x(c)}" y1="16" y2="210" stroke="#16181d" stroke-width="2.5"/>`;
+  $("#rulers").innerHTML = o;
+  const ua = usAqi(c);
+  $("#rul-read").innerHTML = `<b>${c.toFixed(0)} µg/m³</b> is ${pill("india", c)} in India, ${pill("us", c)} (AQI ${ua}) in the US, and ${pill("uk", c)} in the UK — ${(c / 15).toFixed(1)}× the WHO guideline.`;
+  $("#rulers")._x = (px) => (px - L) / (W - L - R) * XMAX;
+}
+function usAqi(c) { const v = Math.round(c * 10) / 10; for (const [ilo, ihi, clo, chi] of D.scales.us) if (v <= chi) return Math.round(ilo + (v - clo) * (ihi - ilo) / (chi - clo)); return 500; }
+function bindRulers() {
+  const svg = $("#rulers"); let down = false;
+  const go = (e) => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * 1000; rulers(Math.max(1, Math.min(XMAX, svg._x(px)))); };
+  svg.addEventListener("pointerdown", (e) => { down = true; go(e); });
+  window.addEventListener("pointerup", () => down = false);
+  svg.addEventListener("pointermove", (e) => { if (down || e.pointerType === "mouse") go(e); });
+}
+
+// ---- Figure 2: swarm
+let scale = "india";
+function swarm() {
+  const W = 1000, H = 330, L = 30, R = 20, B = 40, x = (v) => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  const r = 6.2, placed = [];
+  let o = "";
+  for (const v of [0, 30, 60, 90, 120, 150, 200, 250]) o += `<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="${H - B}" stroke="#dcd8cf" stroke-width=".7"/><text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`;
+  o += `<text x="${W - R}" y="${H - 4}" text-anchor="end">PM2.5 recovered from the official index, µg/m³</text>`;
+  o += `<line x1="${x(15)}" x2="${x(15)}" y1="10" y2="${H - B}" stroke="#16181d" stroke-dasharray="4 3"/><text x="${x(15) + 4}" y="20">WHO guideline</text>`;
+  for (const c of D.cities) {
+    const cx = x(c.pm25); let cy = H - B - r - 2;
+    while (placed.some(([px, py]) => (px - cx) ** 2 + (py - cy) ** 2 < (2 * r) ** 2 * 0.98)) cy -= 2;
+    placed.push([cx, cy]);
+    const mum = c.city === "Mumbai";
+    o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${colOf(scale, c.pm25)}" stroke="${mum ? "#16181d" : "rgba(0,0,0,.35)"}" stroke-width="${mum ? 2.4 : .6}" data-city="${c.city}"/>`;
+    if (mum) o += `<line x1="${cx + r}" y1="${cy}" x2="${cx + 60}" y2="${cy - 70}" stroke="#16181d" stroke-width="1"/><text x="${cx + 64}" y="${cy - 72}" style="fill:#16181d;font-weight:600;font-size:13px;paint-order:stroke;stroke:#fbfaf7;stroke-width:4px">Mumbai · AQI 158 "Moderate"</text>`;
+  }
+  $("#swarm").innerHTML = o;
+  $("#swarm").querySelectorAll("circle").forEach((el) => el.onmouseenter = () => {
+    const c = D.cities.find((d) => d.city === el.dataset.city);
+    $("#swarm-read").innerHTML = `<b>${c.city}</b>: official AQI ${c.india_aqi} → ${c.pm25} µg/m³ → ${pill("india", c.pm25)} ${pill("us", c.pm25)} ${pill("uk", c.pm25)} · ${c.x_who}× WHO`;
+  });
+}
+
+// ---- Figure 3: bars
+function bars() {
+  const W = 1000, L = 120, R = 20, rows = [["india", "India"], ["us", "US"], ["uk", "UK"]];
+  let o = "";
+  rows.forEach(([s, lab], i) => {
+    const y = 14 + i * 58, counts = {};
+    D.cities.forEach((c) => { const k = catOf(s, c.pm25).replace(/ \(\d+\)$/, ""); counts[k] = (counts[k] || 0) + 1; });
+    o += `<text x="0" y="${y + 24}" style="font-size:13px;fill:#16181d;font-weight:500">${lab}</text>`;
+    let xx = L;
+    for (const k of Object.keys(D.colours[s])) {
+      const n = counts[k] || 0; if (!n) continue;
+      const w = n / D.cities.length * (W - L - R);
+      o += `<rect x="${xx}" y="${y}" width="${w}" height="38" fill="${D.colours[s][k]}" stroke="#fbfaf7"/>`;
+      if (w > 46) o += `<text x="${xx + 6}" y="${y + 16}" style="fill:#111;font-weight:600">${Math.round(n / D.cities.length * 100)}%</text><text x="${xx + 6}" y="${y + 31}" style="fill:#111">${k.length > 14 && w < 140 ? k.split(" ")[0] + "…" : k}</text>`;
+      xx += w;
+    }
+  });
+  $("#bars").innerHTML = o;
+}
+
+// ---- table
+let sortKey = "pm25", sortDir = -1;
+function table() {
+  const q = $("#q").value.toLowerCase();
+  const rows = D.cities.filter((c) => c.city.toLowerCase().includes(q)).sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1) * sortDir);
+  const head = [["city", "City"], ["india_aqi", "India AQI"], ["pm25", "PM2.5"], ["india_category", "India says"], ["us_aqi", "US AQI"], ["us_category", "US says"], ["uk_daqi", "UK says"], ["x_who", "× WHO"]];
+  $("#tbl").innerHTML = `<tr>${head.map(([k, l]) => `<th data-k="${k}">${l}${k === sortKey ? (sortDir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>` +
+    rows.map((c) => `<tr><td>${c.city}</td><td class="num">${c.india_aqi}</td><td class="num">${c.pm25}</td><td>${pill("india", c.pm25)}</td><td class="num">${c.us_aqi}</td><td>${pill("us", c.pm25)}</td><td>${pill("uk", c.pm25)}</td><td class="num">${c.x_who}</td></tr>`).join("");
+  $("#tbl").querySelectorAll("th").forEach((th) => th.onclick = () => { if (sortKey === th.dataset.k) sortDir *= -1; else { sortKey = th.dataset.k; sortDir = -1; } table(); });
+}
+
+fetch("data/results.json").then((r) => r.json()).then((d) => {
+  D = d; const s = d.summary, m = d.mumbai, n = s.cities_pm25;
+  const set = (k, v) => document.querySelectorAll(`[data-k="${k}"]`).forEach((el) => el.textContent = v);
+  set("n", n); set("n2", n); set("n3", n); set("total", s.cities_total);
+  set("uk10", Math.round(s.share_uk_level10 * 100) + "%"); set("vp", Math.round(s.share_india_very_poor_or_severe * 100) + "%");
+  set("okuk10", s.ok_in_india_but_uk_level10); set("mod", s.india_categories.Moderate);
+  set("vpn", (s.india_categories["Very Poor"] || 0) + (s.india_categories.Severe || 0)); set("uk10n", s.uk_bands["Very High"]);
+  set("mumpm", m.pm25); set("mumus", m.us_aqi); set("mumwho", m.x_who);
+  $("#callout").innerHTML = [
+    [Math.round(s.share_uk_level10 * 100) + "%", `of cities at the UK's worst level (10, purple), vs ${Math.round(s.share_india_very_poor_or_severe * 100)}% Very Poor/Severe on India's scale`],
+    [`${s.ok_in_india_but_uk_level10}`, `cities rated Good, Satisfactory or Moderate in India that are level 10 in the UK`],
+    [Math.round(s.share_above_who * 100) + "%", `of cities above the WHO 24-hour guideline (median ${s.median_pm25} µg/m³)`],
+  ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+  rulers(78); bindRulers(); swarm(); bars(); table();
+  $("#q").oninput = table;
+  document.querySelectorAll("#scale button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#scale button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    scale = b.dataset.s; swarm();
+  });
+});
+</script>
+</body>
+</html>
